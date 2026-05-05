@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee Affiliate Tool</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#111827;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      margin:0;
+    }
+    .box{
+      width:90%;
+      max-width:500px;
+      background:#1f2937;
+      padding:24px;
+      border-radius:16px;
+      box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+    }
+    input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      margin-bottom:16px;
+      font-size:16px;
+    }
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#f97316;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+    .result{
+      margin-top:20px;
+      background:#111827;
+      padding:14px;
+      border-radius:10px;
+      word-break:break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Rút Link Shopee</h1>
+
+    <input id="linkInput" placeholder="Dán link Shopee vào đây..." />
+
+    <button onclick="convertLink()">Chuyển đổi link</button>
+
+    <div class="result" id="result">
+      Affiliate link sẽ hiện ở đây...
+    </div>
+  </div>
+
+<script>
+async function convertLink(){
+  const link = document.getElementById("linkInput").value;
+
+  if(!link){
+    alert("Vui lòng nhập link");
+    return;
+  }
+
+  try{
+    const response = await fetch("http://localhost:3000/convert",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({url:link})
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML = `
+      <p>${data.affiliateLink}</p>
+      <br>
+      <button onclick="copyLink('${data.affiliateLink}')">Copy</button>
+    `;
+  }catch(err){
+    console.error(err);
+    alert("Có lỗi xảy ra");
+  }
+}
+
+function copyLink(text){
+  navigator.clipboard.writeText(text);
+  alert("Đã copy link");
+}
+</script>
+</body>
+</html>
